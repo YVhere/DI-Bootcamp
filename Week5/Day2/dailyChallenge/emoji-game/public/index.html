@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Emoji Guessing Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f9; }
+        #emoji { font-size: 100px; margin: 20px; }
+        #options label { display: block; margin: 8px; font-size: 20px; }
+        #feedback { font-size: 22px; height: 30px; margin: 10px; }
+        .correct { color: green; }
+        .wrong { color: red; }
+        button { padding: 8px 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>Guess the Emoji!</h1>
+
+    <p>
+        Your name: <input type="text" id="player" placeholder="Enter your name">
+    </p>
+
+    <div id="emoji"></div>
+
+    <form id="guessForm">
+        <div id="options"></div>
+        <button type="submit">Guess</button>
+    </form>
+
+    <div id="feedback"></div>
+    <h2>Score: <span id="score">0</span></h2>
+
+    <h2>Leaderboard</h2>
+    <ol id="leaderboard"></ol>
+
+    <script src="script.js"></script>
+</body>
+</html>
