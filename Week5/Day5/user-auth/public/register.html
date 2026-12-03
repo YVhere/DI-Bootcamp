@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+    <h1>Register :</h1>
+
+    <form id="registerForm">
+        <p>First name <input type="text" name="first_name"></p>
+        <p>Last name <input type="text" name="last_name"></p>
+        <p>Email <input type="email" name="email"></p>
+        <p>username <input type="text" name="username"></p>
+        <p>password <input type="password" name="password"></p>
+        <button type="submit" id="submitBtn" disabled>Register</button>
+    </form>
+
+    <p id="message"></p>
+    <p><a href="login.html">Go to Login</a></p>
+
+    <script>
+        const form = document.getElementById("registerForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const message = document.getElementById("message");
+        const inputs = form.querySelectorAll("input");
+
+        // Disable the button while any input is empty
+        form.addEventListener("input", () => {
+            const allFilled = Array.from(inputs).every((input) => input.value.trim() !== "");
+            submitBtn.disabled = !allFilled;
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const data = {};
+            inputs.forEach((input) => {
+                data[input.name] = input.value.trim();
+            });
+
+            const response = await fetch("/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            message.textContent = result.message;
+        });
+    </script>
+</body>
+</html>
