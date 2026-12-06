@@ -1,0 +1,21 @@
+<div class="container">
+    <% posts.forEach((post) => { %>
+        <div class="card post-card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="<%= post.link %>" target="_blank"><%= post.title %></a>
+                </h5>
+                <p class="text-muted mb-1">
+                    Published: <%= post.pubDate %> | By: <%= post.creator %>
+                </p>
+                <p class="mb-2">
+                    Category:
+                    <% (post.categories || []).forEach((cat) => { %>
+                        <span class="badge bg-primary"><%= cat %></span>
+                    <% }) %>
+                </p>
+                <p class="card-text"><%= post.contentSnippet %></p>
+            </div>
+        </div>
+    <% }) %>
+</div>
