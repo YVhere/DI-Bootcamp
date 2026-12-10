@@ -1,4 +1,4 @@
-# Exercise 3: Zara
+"""Exercise 3: Zara - working with a nested dictionary."""
 brand = {
     "name": "Zara",
     "creation_date": 1975,
@@ -42,6 +42,6 @@ print(len(brand))
 print(list(brand.keys()))
 
 # Bonus
-more_on_zara = {"creation_date": 1975, "number_stores": 7000}
+more_on_zara = {"creation_date": 1975, "number_stores": 10000}
 brand.update(more_on_zara)
 print(brand)
